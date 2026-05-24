@@ -5,6 +5,8 @@ public class PortalTeleport : MonoBehaviour
     public Transform destination;
     public Transform playerRig;
 
+    public LevelManager levelManager;
+
     private bool canTeleport = true;
 
     private CharacterController cc;
@@ -14,14 +16,23 @@ public class PortalTeleport : MonoBehaviour
         cc = playerRig.GetComponent<CharacterController>();
     }
 
+    // ADD DEBUGGER HERE
     private void OnTriggerEnter(Collider other)
     {
-        if (!canTeleport) return;
+        Debug.Log("Triggered by: " + other.name);
 
-        if (other.CompareTag("Player"))
+        if (!canTeleport)
+            return;
+
+        if (!levelManager.AreAllSocketsCorrect())
         {
-            StartCoroutine(Teleport());
+            Debug.Log("Puzzle not solved");
+            return;
         }
+
+        Debug.Log("Teleporting!");
+
+        StartCoroutine(Teleport());
     }
 
     private System.Collections.IEnumerator Teleport()
